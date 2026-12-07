@@ -67,6 +67,15 @@ app.get('/health', (req, res) => {
     });
 });
 
+// Deployment check endpoint
+app.get('/api/deployment-check', (req, res) => {
+    res.json({
+        status: 'OK',
+        message: 'Auto-deployment is working!',
+        environment: process.env.NODE_ENV
+    });
+});
+
 // Root endpoint
 app.get('/', (req, res) => {
     res.json({
